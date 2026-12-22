@@ -7,7 +7,7 @@ st.title("MovieIQ – Movie Analysis Dashboard")
 
 st.write("Explore movie data and discover insights about movie success.")
 
-df = pd.read_csv("C:\Users\HP\Downloads\movies.csv")
+df = pd.read_csv("movies.csv")
 
 st.write("Total Movies:", len(df))
 st.dataframe(df.head())
