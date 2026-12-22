@@ -11,6 +11,25 @@ st.write("Explore movie data and discover insights about movie success.")
 
 df = pd.read_csv("movies.csv")
 
+# Extract primary genre from genres column
+def get_primary_genre(value):
+    if pd.isna(value):
+        return None
+
+    if isinstance(value, str):
+        try:
+            value = ast.literal_eval(value)
+        except (ValueError, SyntaxError):
+            return None
+
+    if isinstance(value, list) and len(value) > 0:
+        if isinstance(value[0], dict):
+            return value[0].get('name')
+
+    return None
+
+df['primary_genre'] = df['genres'].apply(get_primary_genre)
+
 st.write("Total Movies:", len(df))
 st.dataframe(df.head())
 
